@@ -39,6 +39,10 @@ if (png.length > MAX_BYTES) {
   throw new Error(`entry.png is ${png.length} bytes, over the 1 MiB cap`);
 }
 
+// The IHDR width/height read below is what enforces the 1024x1024 gate:
+// pngDimensions pulls the two 32-bit big-endian values straight out of
+// the header, so a non-square or oversized image fails here before any
+// bytes are written.
 const size = pngDimensions(png);
 if (size.width > MAX_SIDE || size.height > MAX_SIDE) {
   throw new Error(`entry.png is ${size.width}x${size.height}, over the 1024x1024 cap`);
